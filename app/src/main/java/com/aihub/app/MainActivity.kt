@@ -189,7 +189,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun applyNightModePreference() {
-        val targetMode = if (settings.themeMode == AppSettings.THEME_LIGHT) {
+        val targetMode = if (this@MainActivity.settings.themeMode == AppSettings.THEME_LIGHT) {
             AppCompatDelegate.MODE_NIGHT_NO
         } else {
             AppCompatDelegate.MODE_NIGHT_YES
@@ -230,7 +230,7 @@ class MainActivity : AppCompatActivity() {
                 ViewGroup.LayoutParams.MATCH_PARENT
             )
             setBackgroundColor(
-                if (settings.themeMode == AppSettings.THEME_OLED) Color.BLACK
+                if (this@MainActivity.settings.themeMode == AppSettings.THEME_OLED) Color.BLACK
                 else ContextCompat.getColor(this@MainActivity, R.color.bg_primary)
             )
         }
@@ -569,7 +569,7 @@ class MainActivity : AppCompatActivity() {
                 ViewGroup.LayoutParams.MATCH_PARENT
             )
             setBackgroundColor(
-                if (settings.themeMode == AppSettings.THEME_OLED) Color.BLACK
+                if (this@MainActivity.settings.themeMode == AppSettings.THEME_OLED) Color.BLACK
                 else ContextCompat.getColor(this@MainActivity, R.color.bg_primary)
             )
         }
