@@ -3,9 +3,15 @@
     <item android:id="@+id/action_back" android:title="@string/menu_back" />
     <item android:id="@+id/action_forward" android:title="@string/menu_forward" />
     <item android:id="@+id/action_reload" android:title="@string/menu_reload" />
+    <item android:id="@+id/action_find" android:title="@string/menu_find" />
     <item android:id="@+id/action_desktop" android:title="@string/menu_desktop" android:checkable="true" />
+    <item android:id="@+id/action_pin_tab" android:title="@string/menu_pin_tab" android:checkable="true" />
+    <item android:id="@+id/action_zoom" android:title="@string/menu_zoom" />
+    <item android:id="@+id/action_prompts" android:title="@string/menu_prompts" />
+    <item android:id="@+id/action_add_catalog" android:title="@string/menu_add_catalog" />
     <item android:id="@+id/action_open_chrome" android:title="@string/menu_open_chrome" />
     <item android:id="@+id/action_copy_url" android:title="@string/menu_copy_url" />
     <item android:id="@+id/action_new_tab" android:title="@string/menu_new_tab" />
+    <item android:id="@+id/action_app_settings" android:title="@string/menu_app_settings" />
     <item android:id="@+id/action_clear_data" android:title="@string/menu_clear_data" />
 </menu>

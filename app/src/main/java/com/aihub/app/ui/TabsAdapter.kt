@@ -12,6 +12,7 @@ class TabsAdapter(
     private val tabs: List<BrowserTab>,
     private val activeTabId: Long,
     private val onSelect: (BrowserTab) -> Unit,
+    private val onPinToggle: (BrowserTab) -> Unit,
     private val onClose: (BrowserTab) -> Unit
 ) : RecyclerView.Adapter<TabsAdapter.TabViewHolder>() {
 
@@ -25,15 +26,22 @@ class TabsAdapter(
     override fun onBindViewHolder(holder: TabViewHolder, position: Int) {
         val tab = tabs[position]
         val ctx = holder.binding.root.context
-        holder.binding.tvTabTitle.text = tab.title.ifBlank { tab.url }
-        holder.binding.tvTabUrl.text = if (tab.isCatalog) "Локальный каталог" else tab.url
+        val prefix = if (tab.isPinned) "📌 " else ""
+        val modeSuffix = if (tab.isDesktopMode) " · ПК" else ""
+        holder.binding.tvTabTitle.text = "$prefix${tab.title.ifBlank { tab.url }}$modeSuffix"
+        holder.binding.tvTabUrl.text = tab.url
 
         val isActive = tab.id == activeTabId
         holder.binding.tvTabTitle.setTextColor(
             ContextCompat.getColor(ctx, if (isActive) R.color.accent else R.color.text_primary)
         )
+        holder.binding.btnPinTab.alpha = if (tab.isPinned) 1.0f else 0.45f
+        holder.binding.btnPinTab.setColorFilter(
+            ContextCompat.getColor(ctx, if (tab.isPinned) R.color.accent else R.color.text_secondary)
+        )
 
         holder.binding.tabRow.setOnClickListener { onSelect(tab) }
+        holder.binding.btnPinTab.setOnClickListener { onPinToggle(tab) }
         holder.binding.btnCloseTab.setOnClickListener { onClose(tab) }
     }
 

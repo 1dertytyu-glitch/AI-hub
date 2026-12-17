@@ -84,7 +84,6 @@ object DownloadHandler {
     private fun fetchBlobViaJs(webView: WebView, blobUrl: String, mimeType: String?) {
         val token = UUID.randomUUID().toString()
         pendingBlobTokens.add(token)
-        // Expire unused token after 60s
         mainHandler.postDelayed({ pendingBlobTokens.remove(token) }, 60_000L)
 
         val escapedUrl = blobUrl.replace("\\", "\\\\").replace("'", "\\'")
@@ -139,7 +138,7 @@ object DownloadHandler {
         rawFileName: String
     ) {
         if (!pendingBlobTokens.remove(token)) {
-            return // Reject unsolicited calls from untrusted pages
+            return
         }
         saveBase64Internal(context, base64Data, mimeType, rawFileName)
     }

@@ -4,11 +4,13 @@ import android.webkit.WebView
 
 data class BrowserTab(
     val id: Long,
-    val webView: WebView,
-    var title: String = "Каталог ИИ",
-    var url: String = CATALOG_URL,
+    var url: String,
+    var title: String = "Загрузка...",
     var isDesktopMode: Boolean = false,
-    var lastError: String? = null
+    var isPinned: Boolean = false,
+    var zoomPercent: Int = 100,
+    var lastError: String? = null,
+    var webView: WebView? = null
 ) {
     val isCatalog: Boolean
         get() = url.startsWith(CATALOG_ORIGIN)

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="navy">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
@@ -9,59 +9,227 @@
 <body>
 
   <header class="header">
-    <div>
-      <h1>AI Hub</h1>
-      <div class="header-sub" id="counter">Загрузка...</div>
+    <div class="brand-row">
+      <div class="brand-dot">✦</div>
+      <div>
+        <h1>AI Hub</h1>
+        <div class="header-sub" id="counter">Загрузка...</div>
+      </div>
     </div>
     <div class="header-actions">
+      <button class="btn btn-icon" id="btnRandom" type="button" title="Случайная ИИ">🎲</button>
+      <button class="btn btn-icon" id="btnPrompts" type="button" title="Промпты">✦</button>
+      <button class="btn btn-icon" id="btnSettings" type="button" title="Настройки">⚙</button>
       <button class="btn btn-sm" id="btnBackup" type="button">JSON</button>
       <button class="btn btn-primary btn-sm" id="btnAdd" type="button">+ ИИ</button>
     </div>
   </header>
 
-  <div class="search-wrap">
-    <input class="search-input" type="search" id="searchInput" placeholder="Поиск по названию, тегу или задаче...">
-    <button class="search-clear" id="searchClear" type="button">&times;</button>
+  <div class="chat-banner" id="chatBanner">
+    <div>
+      <div class="chat-banner-title">Единый чат (Auto-Fallback)</div>
+      <div class="chat-banner-sub">Кончился лимит на одной модели — диалог подхватывает следующая</div>
+    </div>
+    <div class="chat-banner-cta">Открыть →</div>
   </div>
 
+  <div class="search-row">
+    <div class="search-wrap">
+      <input class="search-input" type="search" id="searchInput" placeholder="Поиск: название, задача, цена, без рег...">
+      <button class="search-clear" id="searchClear" type="button">&times;</button>
+    </div>
+    <button class="btn btn-sm" id="btnFilterSheet" type="button">Фильтры</button>
+    <button class="btn btn-icon" id="btnViewToggle" type="button" title="Сетка / Список">☰</button>
+  </div>
+
+  <!-- Category Row -->
   <div class="chips" id="categoryChips"></div>
 
+  <!-- Quick Attribute Filters -->
+  <div class="chips" id="quickFilterChips"></div>
+
+  <!-- Stats Strip (clickable shortcuts!) -->
+  <div class="stats-row" id="statsRow">
+    <div class="stat-pill" data-quick-stat="free">
+      <div class="stat-val stat-free" id="statFree">0</div>
+      <div class="stat-lbl">Беспл.</div>
+    </div>
+    <div class="stat-pill" data-quick-stat="freemium">
+      <div class="stat-val stat-freemium" id="statFreemium">0</div>
+      <div class="stat-lbl">Усл.-беспл.</div>
+    </div>
+    <div class="stat-pill" data-quick-stat="paid">
+      <div class="stat-val stat-paid" id="statPaid">0</div>
+      <div class="stat-lbl">Платн./Триал</div>
+    </div>
+    <div class="stat-pill" data-quick-stat="noreg">
+      <div class="stat-val stat-noreg" id="statNoReg">0</div>
+      <div class="stat-lbl">Без рег.</div>
+    </div>
+  </div>
+
+  <div class="active-bar" id="activeFilterBar">
+    <span id="activeFilterText"></span>
+    <button class="link-btn" id="btnResetFilters" type="button">Сбросить</button>
+  </div>
+
   <div id="recentSection" style="display:none;">
-    <div class="section-label"><span>Недавние</span></div>
-    <div class="recent-row" id="recentRow"></div>
+    <div class="section-label"><span>Недавние</span><button class="link-btn" id="btnClearRecent" type="button">Очистить</button></div>
+    <div class="quick-row" id="recentRow"></div>
   </div>
 
   <div class="section-label">
     <span id="gridLabel">Все нейросети</span>
-    <span class="hint">↗ = Chrome Tab (OAuth)</span>
+    <span class="hint" id="sortLabel">Избранное ↑</span>
   </div>
 
   <div class="grid" id="grid"></div>
-  <div class="empty" id="emptyState" style="display:none;">Ничего не найдено</div>
+  <div class="empty" id="emptyState" style="display:none;">
+    <div>По выбранным фильтрам ничего не найдено</div>
+    <button class="btn btn-sm" id="btnEmptyReset" type="button" style="margin-top:10px;">Сбросить фильтры</button>
+  </div>
+
+  <div class="disclaimer">
+    Тарифы, лимиты и требования регистрации сторонних ИИ-сервисов могут меняться.
+    Удерживай карточку или жми ⋯ для заметок, режима ПК и открытия в Chrome Tab (OAuth).
+  </div>
+
+  <!-- Filter & Sort Bottom Sheet -->
+  <div class="modal-backdrop" id="filterModal">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <h3>Фильтры и сортировка</h3>
+
+      <div class="opt-group-title">Модель оплаты</div>
+      <div class="opt-grid" id="fltPricing">
+        <button class="opt-btn" data-val="all" type="button">Любая</button>
+        <button class="opt-btn" data-val="free" type="button">Бесплатные</button>
+        <button class="opt-btn" data-val="freemium" type="button">Условно-беспл.</button>
+        <button class="opt-btn" data-val="paid" type="button">Платные / Триал</button>
+      </div>
+
+      <div class="opt-group-title">Регистрация / Вход</div>
+      <div class="opt-grid" id="fltAuth">
+        <button class="opt-btn" data-val="all" type="button">Любой</button>
+        <button class="opt-btn" data-val="noreg" type="button">Без регистрации</button>
+        <button class="opt-btn" data-val="reg" type="button">С регистрацией</button>
+        <button class="opt-btn" data-val="oauth" type="button">Google OAuth (↗)</button>
+      </div>
+
+      <div class="opt-group-title">Дополнительно</div>
+      <div class="opt-grid" id="fltExtra">
+        <button class="opt-btn" data-flag="onlyOss" type="button">Open Source</button>
+        <button class="opt-btn" data-flag="onlyRu" type="button">Хорошо на RU</button>
+        <button class="opt-btn" data-flag="onlyMobile" type="button">Удобно с телефона</button>
+        <button class="opt-btn" data-flag="onlyNotes" type="button">С заметками</button>
+        <button class="opt-btn" data-flag="onlyCustom" type="button">Только мои</button>
+      </div>
+
+      <div class="opt-group-title">Сортировка</div>
+      <div class="opt-grid" id="fltSort">
+        <button class="opt-btn" data-val="default" type="button">Избранное ↑</button>
+        <button class="opt-btn" data-val="freeFirst" type="button">Сначала бесплатные</button>
+        <button class="opt-btn" data-val="noRegFirst" type="button">Сначала без рег.</button>
+        <button class="opt-btn" data-val="popular" type="button">Частые запуски</button>
+        <button class="opt-btn" data-val="az" type="button">A–Z</button>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn" id="btnSheetResetFilters" type="button">Сбросить всё</button>
+        <button class="btn btn-primary" id="btnSheetApplyFilters" type="button">Показать</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card Detail Sheet -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="card-head">
+        <div class="avatar" id="detailAvatar">AI</div>
+        <div class="title-col">
+          <h3 id="detailName">Название</h3>
+          <div class="sheet-sub" id="detailUrl">https://...</div>
+        </div>
+        <button class="icon-btn" id="detailFavBtn" type="button">☆</button>
+      </div>
+      <div id="detailBadges" class="badges-row"></div>
+      <div id="detailDesc" style="font-size:13px;"></div>
+      <div class="hint" id="detailMeta"></div>
+
+      <label class="field">Личная заметка (сохраняется на телефоне)
+        <textarea id="detailNoteInput" rows="2" placeholder="Логин, полезный совет, ограничения..."></textarea>
+      </label>
+
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="detailOpenBtn" type="button">Открыть</button>
+        <button class="btn" id="detailDesktopBtn" type="button">ПК-режим</button>
+        <button class="btn" id="detailChromeBtn" type="button">Chrome ↗</button>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" id="detailCopyBtn" type="button">Копировать URL</button>
+        <button class="btn" id="detailEditBtn" type="button" style="display:none;">Редактировать</button>
+        <button class="btn" id="detailCloseBtn" type="button">Закрыть</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Add / Edit AI Modal -->
   <div class="modal-backdrop" id="addModal">
-    <div class="modal">
+    <div class="sheet sheet-center">
       <h3 id="modalTitle">Добавить нейросеть</h3>
-      <label>Название
+      <label class="field">Название
         <input type="text" id="fieldName" maxlength="48" placeholder="Например, My Custom AI">
       </label>
-      <label>Ссылка (https://)
+      <label class="field">Ссылка (https://)
         <input type="url" id="fieldUrl" placeholder="https://example.com">
       </label>
-      <label>Категория
-        <select id="fieldCat">
-          <option value="Чат и LLM">Чат и LLM</option>
-          <option value="Поиск и учёба">Поиск и учёба</option>
-          <option value="Картинки">Картинки</option>
-          <option value="Видео">Видео</option>
-          <option value="Музыка и голос">Музыка и голос</option>
-          <option value="Код и веб">Код и веб</option>
-          <option value="3D и утилиты">3D и утилиты</option>
-        </select>
+      <div class="form-row">
+        <label class="field">Категория
+          <select id="fieldCat">
+            <option value="Чат и LLM">Чат и LLM</option>
+            <option value="Поиск и учёба">Поиск и учёба</option>
+            <option value="Картинки">Картинки</option>
+            <option value="Видео">Видео</option>
+            <option value="Музыка и голос">Музыка и голос</option>
+            <option value="Код и веб">Код и веб</option>
+            <option value="3D и дизайн">3D и дизайн</option>
+            <option value="Агенты и API">Агенты и API</option>
+          </select>
+        </label>
+        <label class="field">Оплата
+          <select id="fieldPricing">
+            <option value="free">Бесплатно</option>
+            <option value="freemium">Условно-беспл.</option>
+            <option value="paid">Платно / Триал</option>
+          </select>
+        </label>
+      </div>
+      <div class="form-row">
+        <label class="field">Регистрация
+          <select id="fieldAuth">
+            <option value="none">Без регистрации</option>
+            <option value="optional">Можно без рег.</option>
+            <option value="required">С регистрацией</option>
+            <option value="oauth">Google OAuth (↗)</option>
+          </select>
+        </label>
+        <label class="field">Язык / Устройство
+          <select id="fieldLang">
+            <option value="multi">Мультияз. / RU ок</option>
+            <option value="ru">Фокус на RU</option>
+            <option value="en">Лучше на EN</option>
+          </select>
+        </label>
+      </div>
+      <label class="check-row">
+        <input type="checkbox" id="fieldOss"> Open Source / открытая модель
       </label>
-      <label>Краткое описание
-        <input type="text" id="fieldDesc" maxlength="70" placeholder="Бесплатный чат / генератор...">
+      <label class="field">Краткое описание
+        <input type="text" id="fieldDesc" maxlength="90" placeholder="Что делает сервис...">
+      </label>
+      <label class="field">Теги (через пробел)
+        <input type="text" id="fieldTags" maxlength="80" placeholder="чат код видео бесплатно">
       </label>
       <div class="modal-actions">
         <button class="btn btn-danger" id="btnDeleteCustom" type="button" style="display:none;">Удалить</button>
@@ -73,10 +241,10 @@
 
   <!-- Export / Import JSON Modal -->
   <div class="modal-backdrop" id="backupModal">
-    <div class="modal">
+    <div class="sheet sheet-center">
       <h3>Бэкап и перенос (JSON)</h3>
-      <div class="hint">Экспортирует ваши добавленные ИИ и избранное. Вставьте JSON ниже для импорта.</div>
-      <textarea id="backupArea" rows="6" spellcheck="false"></textarea>
+      <div class="hint">Совместим с AI Hub v1 и v2: переносит свои ИИ, избранное, заметки и статистику запусков.</div>
+      <textarea id="backupArea" rows="6" spellcheck="false" style="padding:10px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-family:monospace;font-size:11.5px;"></textarea>
       <div class="modal-actions">
         <button class="btn" id="btnCopyBackup" type="button">Копировать</button>
         <button class="btn btn-primary" id="btnImportBackup" type="button">Импорт</button>
@@ -84,6 +252,8 @@
       </div>
     </div>
   </div>
+
+  <div class="toast" id="toast"></div>
 
   <script src="./catalog.js"></script>
 </body>
