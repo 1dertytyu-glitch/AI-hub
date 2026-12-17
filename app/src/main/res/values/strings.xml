@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AI Hub</string>
+    <string name="catalog_title">Каталог ИИ</string>
+    <string name="cd_home">Каталог</string>
+    <string name="cd_back">Назад</string>
+    <string name="cd_reload">Обновить</string>
+    <string name="cd_tabs">Вкладки</string>
+    <string name="cd_menu">Меню</string>
+    <string name="cd_close_tab">Закрыть вкладку</string>
+    <string name="menu_back">Назад</string>
+    <string name="menu_forward">Вперёд</string>
+    <string name="menu_reload">Обновить</string>
+    <string name="menu_desktop">Версия для ПК</string>
+    <string name="menu_open_chrome">Открыть в Chrome Tab (OAuth)</string>
+    <string name="menu_copy_url">Скопировать ссылку</string>
+    <string name="menu_new_tab">Новая вкладка (Каталог)</string>
+    <string name="menu_clear_data">Очистить кэш и куки</string>
+    <string name="error_title">Не удалось загрузить страницу</string>
+    <string name="btn_retry">Повторить</string>
+    <string name="btn_open_chrome">Открыть в Chrome Tab</string>
+    <string name="btn_go_home">В каталог</string>
+    <string name="tabs_sheet_title">Открытые вкладки</string>
+    <string name="btn_new_tab_sheet">+ Новая</string>
+    <string name="btn_close_all_tabs">Закрыть все</string>
+</resources>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>AI Hub</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <div>
+      <h1>AI Hub</h1>
+      <div class="header-sub" id="counter">Загрузка...</div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-sm" id="btnBackup" type="button">JSON</button>
+      <button class="btn btn-primary btn-sm" id="btnAdd" type="button">+ ИИ</button>
+    </div>
+  </header>
+
+  <div class="search-wrap">
+    <input class="search-input" type="search" id="searchInput" placeholder="Поиск по названию, тегу или задаче...">
+    <button class="search-clear" id="searchClear" type="button">&times;</button>
+  </div>
+
+  <div class="chips" id="categoryChips"></div>
+
+  <div id="recentSection" style="display:none;">
+    <div class="section-label"><span>Недавние</span></div>
+    <div class="recent-row" id="recentRow"></div>
+  </div>
+
+  <div class="section-label">
+    <span id="gridLabel">Все нейросети</span>
+    <span class="hint">↗ = Chrome Tab (OAuth)</span>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="emptyState" style="display:none;">Ничего не найдено</div>
+
+  <!-- Add / Edit AI Modal -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal">
+      <h3 id="modalTitle">Добавить нейросеть</h3>
+      <label>Название
+        <input type="text" id="fieldName" maxlength="48" placeholder="Например, My Custom AI">
+      </label>
+      <label>Ссылка (https://)
+        <input type="url" id="fieldUrl" placeholder="https://example.com">
+      </label>
+      <label>Категория
+        <select id="fieldCat">
+          <option value="Чат и LLM">Чат и LLM</option>
+          <option value="Поиск и учёба">Поиск и учёба</option>
+          <option value="Картинки">Картинки</option>
+          <option value="Видео">Видео</option>
+          <option value="Музыка и голос">Музыка и голос</option>
+          <option value="Код и веб">Код и веб</option>
+          <option value="3D и утилиты">3D и утилиты</option>
+        </select>
+      </label>
+      <label>Краткое описание
+        <input type="text" id="fieldDesc" maxlength="70" placeholder="Бесплатный чат / генератор...">
+      </label>
+      <div class="modal-actions">
+        <button class="btn btn-danger" id="btnDeleteCustom" type="button" style="display:none;">Удалить</button>
+        <button class="btn" id="btnCancelAdd" type="button">Отмена</button>
+        <button class="btn btn-primary" id="btnSaveAdd" type="button">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export / Import JSON Modal -->
+  <div class="modal-backdrop" id="backupModal">
+    <div class="modal">
+      <h3>Бэкап и перенос (JSON)</h3>
+      <div class="hint">Экспортирует ваши добавленные ИИ и избранное. Вставьте JSON ниже для импорта.</div>
+      <textarea id="backupArea" rows="6" spellcheck="false"></textarea>
+      <div class="modal-actions">
+        <button class="btn" id="btnCopyBackup" type="button">Копировать</button>
+        <button class="btn btn-primary" id="btnImportBackup" type="button">Импорт</button>
+        <button class="btn" id="btnCloseBackup" type="button">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./catalog.js"></script>
+</body>
+</html>
